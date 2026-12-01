@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "feima-design": {
+      "type": "http",
+      "url": "https://design-dev.feimacode.com/mcp"
+    }
+  }
+}
