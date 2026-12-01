@@ -6,7 +6,7 @@
 import { spawn } from 'node:child_process';
 
 // Pinned by scripts/build-copilot-plugin.mjs from packages/claude-plugin-local/package.json.
-const MCP_VERSION = '0.5.0-dev.1';
+const MCP_VERSION = '0.5.0-dev.2';
 const MCP_PACKAGE = '@feimacode/open-design-agent-kit-mcp';
 
 const cmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
