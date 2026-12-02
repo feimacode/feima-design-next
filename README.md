@@ -1,8 +1,8 @@
 # Feima Design next
 
-Preview builds of [Feima Design](https://github.com/feimacode/open-design-agent-kit), made from its `dev` branch on every change. They can break: for everyday use, install `feima-design` from the main repository instead.
+Preview builds of [Feima Design](https://github.com/feimacode/open-design-agent-kit), rebuilt every night from its `dev` branch. They can break: for everyday use, install `feima-design` from the main repository instead.
 
-This build: server `@feimacode/open-design-agent-kit-mcp@0.6.0-dev.5` (npm tag `next`), hosted server `https://design-dev.feimacode.com/mcp`. This repository is written by a workflow; changes made here are overwritten.
+This build: server `@feimacode/open-design-agent-kit-mcp@0.6.0-dev.6` (npm tag `next`), hosted server `https://design-dev.feimacode.com/mcp`. This repository is written by a workflow; changes made here are overwritten.
 
 ## Install
 

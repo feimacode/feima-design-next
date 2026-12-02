@@ -38,7 +38,7 @@ Find the data before anything else:
 - **Pasted data.** Save it as a CSV in the workspace (for example `data/<topic>.csv`) and use that file.
 - **No data.** Offer sample data. If the user takes it, write realistic sample rows to a CSV and put a visible "Sample data" label on the dashboard.
 
-Read the file's columns (call `read_feima_design_source` for a spreadsheet). Before building, tell the user in two or three lines which columns become KPI cards and which become charts, and which period each covers.
+Read the file's columns (call `read_feima_design_source` for a spreadsheet; if your Feima Design tools don't include it, as on the hosted server, read the file with your own tools). Before building, tell the user in two or three lines which columns become KPI cards and which become charts, and which period each covers.
 
 **Live data.** The kit doesn't connect to live systems (databases, Notion, analytics tools). If the user asks for a "live" dashboard, say so in one sentence: the kit builds the dashboard from a file, and the same design can be refreshed from a new file every day, week or month (step 7).
 
@@ -92,4 +92,6 @@ End with the **Files** list: the dashboard, its data file and the source data, t
 
 ## 7. Offer a refresh
 
+<!-- directory-omit -->
 If the numbers come back every day, week or month, offer once: "Rebuild this every week from the new file?" On yes, load the `feima-design-recurring` skill and write the job with `refresh: data`, so each run swaps in the new data and keeps this design exactly as it is.
+<!-- /directory-omit -->
