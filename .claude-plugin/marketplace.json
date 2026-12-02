@@ -8,7 +8,7 @@
     {
       "name": "feima-design-next",
       "displayName": "Feima Design next (local, needs Node.js)",
-      "description": "Preview of Feima Design, server 0.6.0-dev.6 on your computer.",
+      "description": "Preview of Feima Design, server 0.5.1-dev.7 on your computer.",
       "source": "./plugins/claude-local",
       "license": "MIT",
       "category": "productivity"
