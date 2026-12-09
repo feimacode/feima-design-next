@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "feima-design-next",
-      "description": "Preview of Feima Design, server 0.5.1-dev.19 on your computer.",
+      "description": "Preview of Feima Design, server 0.5.1-dev.20 on your computer.",
       "source": "./plugins/copilot",
       "license": "MIT",
       "category": "productivity"
