@@ -14,8 +14,8 @@ Request: "$ARGUMENTS" — or, if that is empty, the user's request in this conve
 - Use the user's own words. If they say "artifact", "design tokens" or give a file path, use those terms back; otherwise use the plain words below.
 - Keep the machinery out of replies: no tool names, no ids like `od:prototype:poster-hero`, no internal files (`.artifact.json`, `.comments.json`, `config.json`), and not the words "register", "manifest", "sidecar", "entry" or "surface", unless the user used them first.
 - Explain a print term the first time it comes up, in one short clause, and not again.
-- Say where a file is the way the user would find it ("in your Open Design folder, under seed-swap-flyer"). Give a raw path only where the user can click it (Claude Code, Claude Desktop's Code tab, VS Code, GitHub Copilot) or asks for it, and never a `file://` link.
-- When a design is ready, and after each export, end with a short **Files** list: the design itself first, then every file you exported. Where paths are clickable, write each as a Markdown link named by its file name (`[seed-swap-poster.html](<.open-design/seed-swap-poster/seed-swap-poster.html>)`; the angle brackets keep a path with spaces working); elsewhere, name the folder as above. Then one line on where to look at it, only if that place lasts: its Claude artifact link if it has one; in Claude Desktop's Code tab, that clicking the design opens it in the Browser pane; in Claude Desktop Chat, the preview above; in VS Code, the Artifact Preview; in a terminal or GitHub Copilot, the live preview's address, saying it works while this session is open.
+- The files are on the Feima Design server, not the user's computer: never give a file or folder path, not even a short one like `coffee/coffee.png`. Give links.
+- When a design is ready, and after each export, end with a short **Files** list: the design itself first, as its viewer link (from showing the design), then every file you exported, as the download links from the export's reply, each a Markdown link named by its file name (`[seed-swap-poster-A4.pdf](https://…)`). Say once that the download links work for 24 hours and that exporting again makes new ones.
 - End each reply that finishes a step with one line on what they can do next, with at most two options ("Want it in Instagram sizes too, or is it ready to print?").
 - When a design has just been finished (made, imported or rebuilt, and checked), the first of those options is looking at it to refine it, since that is where the next round starts: offer to open it in the preview, where they can click any part to comment and send the comments to you ("Want to open it in the preview and mark anything to change, or save this as your style?"). If they are already looking at it (the preview above, a preview you opened in this session, VS Code's Artifact Preview, the Browser pane), don't offer it again: say in that line that they can comment on it there. Other offers (more sizes, saving a style, a library, a Claude artifact) come second. On a yes, follow the `feima-design-preview` skill.
 - Libraries (where designs are kept, with their versions): never ask about one before the first design of a request. Make a library offer only when a reply hands you one, only as the closing next step, once, in its words; it replaces the other next-step options except the preview offer on a just-finished design. "Not now" and "always" are answers to record, not to argue with. When a design was added to a library by itself, say so in one line. Where a reply says which library you're working in, say it in one sentence at the start, as a statement.
@@ -45,7 +45,7 @@ Also note whether the user says the site is theirs or the work is commissioned. 
 
 ## 2. Audit the site
 
-If `audit_feima_design_site` is available, call it with `url` and `extraUrls`. Tell the user the top problems in one or two lines each; the design will fix them. If it is `blocked`, say why and stop: the same pages won't load for the content either.
+The hosted server can't audit a live site. Ask the user what bothers them about the current site, and design to fix that; say a full audit needs the local Feima Design plugin.
 
 ## 3. Take the brand and the content in one visit
 
@@ -61,7 +61,7 @@ For a pitch of 2 or 3 concepts of the home page, after the audit and the extract
 
 1. Call `prepare_feima_design_exploration` with the home page's `skillId`, the brief and `redesign: { site, owned }`. Leave `axis` and `directionIds` out: the concepts are Keep the brand, Refresh it and Bold new direction (`count: 2` gives Keep and Bold). Each direction's instructions already carry the site's content, facts, the problems to fix and the concept band.
 2. Build each concept from `sharedInstructions` plus its own instructions, and register it with the `explorationId` and its `directionId`. Then `check_feima_design_artifact` each one and fix the errors.
-3. Run `compare_feima_design_before_after` on each concept (each has the site's home page as its base screen), then `compare_feima_design_exploration`. Fix what it reports: rebuild a Bold concept that is `concepts-too-similar` to Keep (another hero, navigation and order of sections, not other colours), and fix each `concept-audit-open` error.
+3. Run `compare_feima_design_exploration` on the concepts. Fix what it reports: rebuild a Bold concept that is `concepts-too-similar` to Keep (another hero, navigation and order of sections, not other colours).
 4. Present them with the `feima-design-showcase` skill, preset `client-pitch`, with the `explorationId`, the user's name or studio as `agency` if known, and one closing question. When the owner picks one, build it out across the inner pages from step 4 on.
 
 ## 4. Plan the pages
@@ -84,7 +84,7 @@ Call `check_feima_design_artifact` on each page and fix what it reports, includi
 
 ## 7. Before and after
 
-Call `compare_feima_design_before_after` with the `collectionId` (or the `entryPath` for a single page). It puts each old page beside the new one, re-checks every audit problem on the new design and lists the copy edits.
+The hosted server can't render the live site for a before and after. Show the new pages with `show_feima_design_artifact` and list what changed from the old site in plain words.
 
 - Problems marked **still open** aren't fixed: fix them and run it again, or tell the user plainly which remain.
 - Then run it once more with up to 3 `summary` lines for the client, each citing the fixed findings it rests on (`{ "text": "The booking button is readable and on the first phone screen.", "cites": ["F1", "F2"] }`). Lines that cite nothing or an open finding are left out. Don't claim anything the page doesn't show (speed, search ranking, sales).
